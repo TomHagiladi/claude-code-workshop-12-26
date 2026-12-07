@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הנחיות לתרגול - סדנת קלוד קוד למתחילים</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g:#75B743; --gd:#5E9A28; --gdd:#3F6E1C; --gp:#EDF5E4; --gt:#F5FAF0;
+  --red:#AF242A; --ink:#3A3936; --muted:#5F5D59; --line:#E2E7DB;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Heebo',Arial,sans-serif;color:var(--ink);background:#fff;font-size:21px;line-height:1.7}
+.skip-link{position:absolute;top:-100%;right:0;background:var(--gdd);color:#fff;padding:.75rem 1.5rem;font-weight:700;z-index:200;text-decoration:none}
+.skip-link:focus{top:0;outline:3px solid #f59e0b;outline-offset:2px}
+a:focus-visible,button:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid #f59e0b;outline-offset:3px;border-radius:4px}
+.wrap{max-width:1500px;margin:0 auto;padding:0 48px}
+header{background:var(--gt);border-bottom:3px solid var(--g);padding:28px 0 24px}
+header .wrap{display:flex;align-items:center;gap:30px}
+header .ht{flex:1}
+header img{width:190px;display:block;margin-right:auto}
+h1{font-size:42px;line-height:1.2;color:var(--gdd);margin:0 0 6px;font-weight:800}
+.sub{color:var(--muted);margin:0;font-size:21px}
+nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+nav ul{list-style:none;margin:0;padding:12px 0;display:flex;flex-wrap:wrap;gap:8px 12px}
+nav a{display:inline-block;color:var(--gdd);text-decoration:none;font-weight:700;font-size:19px;padding:8px 18px;border-radius:24px;background:var(--gp);min-height:44px;line-height:28px}
+nav a:hover{background:#dcebcb}
+main{padding:10px 0 30px}
+section{padding-top:20px;margin-bottom:10px}
+h2{font-size:34px;color:var(--gdd);margin:30px 0 12px;font-weight:800;border-bottom:2px solid var(--gp);padding-bottom:8px}
+h3{font-size:26px;color:var(--ink);margin:30px 0 8px;font-weight:800}
+p{margin:10px 0}
+ol,ul{padding-right:28px;margin:10px 0}
+li{margin:8px 0}
+.ltr{direction:ltr;unicode-bidi:isolate;font-family:Consolas,monospace;font-size:19px;background:#f4f6f8;border:1px solid #e3e8ee;border-radius:4px;padding:2px 10px;display:inline-block}
+.en{direction:ltr;unicode-bidi:isolate}
+.free{background:#eef6ff;border:1px solid #cddff3;border-right:7px solid #3b7bbf;border-radius:10px;padding:16px 22px;margin:20px 0;font-size:21px}
+.dl{display:inline-block;background:var(--gdd);color:#fff;text-decoration:none;font-weight:800;font-size:22px;border-radius:30px;padding:12px 30px;min-height:48px}
+.dl:hover{background:#2f5414}
+.ex{border:1.5px solid var(--line);border-right:7px solid var(--g);border-radius:12px;padding:6px 22px 16px;margin:18px 0;background:#fff}
+.ex h3{margin-top:14px}
+.ex[id],section[id]{scroll-margin-top:84px}
+.meta{color:var(--muted);font-size:19px;margin:4px 0}
+.copy{background:var(--gt);border:1.5px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
+.copy label{display:block;font-size:17px;font-weight:700;color:var(--gdd);margin-bottom:8px}
+.copy textarea{width:100%;font-family:'Heebo',Arial,sans-serif;font-size:21px;line-height:1.75;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:14px 16px;resize:vertical;direction:rtl;overflow:hidden;min-height:60px}
+.copy .btns{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.cbtn,.rbtn{font-family:inherit;font-size:18px;font-weight:700;border:0;border-radius:22px;padding:8px 22px;min-height:44px;cursor:pointer}
+.cbtn{color:#fff;background:var(--gdd)}
+.cbtn:hover{background:#2f5414}
+.cbtn.done{background:var(--red)}
+.rbtn{color:var(--gdd);background:#fff;border:1.5px solid var(--g)}
+.ok{color:var(--gdd);font-weight:700}
+.bonus{color:#6a3d8a}
+.tip{background:#fff8e6;border:1px solid #f0dfae;border-right:7px solid #d4a017;border-radius:10px;padding:14px 20px;margin:14px 0}
+.warn{background:#fbf1f1;border:1px solid #efd3d3;border-right:7px solid var(--red);border-radius:10px;padding:14px 20px;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:20px}
+th{background:var(--gdd);color:#fff;text-align:right;padding:12px 14px}
+td{border-bottom:1px solid var(--line);padding:12px 14px;vertical-align:top}
+.table-scroll-wrapper{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1rem 0;border-radius:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+footer{background:var(--gt);border-top:3px solid var(--g);padding:26px 0 44px;margin-top:34px}
+.accessibility-statement{background:#fff;border:1px solid var(--line);border-radius:8px;padding:1.2rem 1.6rem;max-width:900px;margin:0 auto}
+.accessibility-statement h2{font-size:24px;margin-top:0}
+#live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+@media (max-width:1024px){ body{font-size:19px} .wrap{padding:0 28px} h1{font-size:34px} h2{font-size:29px} .grid2{grid-template-columns:1fr} }
+@media (max-width:768px){ nav{position:static} body{font-size:18px} h1{font-size:28px} h2{font-size:25px} h3{font-size:22px} header img{width:130px} .copy textarea{font-size:18px} }
+@media (max-width:480px){ .wrap{padding:0 14px} header .wrap{flex-direction:column-reverse;align-items:flex-start;gap:10px} header img{margin-right:0} h1{font-size:24px} nav a{font-size:16px;padding:8px 12px} .ex{padding:4px 14px 12px} }
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important;scroll-behavior:auto !important}}
+</style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">דלג לתוכן הראשי</a>
+
+<header>
+  <div class="wrap">
+    <div class="ht">
+      <h1>הנחיות לתרגול: קלוד קוד</h1>
+      <p class="sub">סדנת קלוד קוד למתחילים &middot; מפגש 1: יום שלישי, 8.12.2026 &middot; מפגש 2: יום חמישי, 10.12.2026</p>
+    </div>
+    <img src="logo.png" alt="תום הגלעדי - הלוגו">
+  </div>
+</header>
+
+<nav aria-label="תוכן הדף">
+  <div class="wrap">
+    <ul>
+      <li><a href="#s1">מפגש 1</a></li>
+      <li><a href="#start">לפני שמתחילים</a></li>
+      <li><a href="#warmup">חימום</a></li>
+      <li><a href="#exercises">התרגילים</a></li>
+      <li><a href="#parallel">במקביל</a></li>
+      <li><a href="#trouble">כשמשהו לא עובד</a></li>
+      <li><a href="#privacy">פרטיות</a></li>
+      <li><a href="#next">מה הלאה</a></li>
+      <li><a href="#s2">מפגש 2</a></li>
+      <li><a href="#s2tips">פרומפטים שימושיים</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main-content">
+<div class="wrap">
+
+<p class="free"><b>חשוב לדעת:</b> כל התרגילים כאן הם הצעות. אפשר להשתמש בפרומפט כמו שהוא, לערוך אותו כאן בתיבה לפני ההעתקה, או לבחור משימה אחרת לגמרי. הכפתור "החזרת הנוסח המקורי" מחזיר את הטקסט שהיה.</p>
+
+<p class="free" id="s1"><b>מפגש 1</b>, יום שלישי, 8.12.2026: מתחילים כאן.</p>
+
+<section id="start" aria-labelledby="h-start">
+  <h2 id="h-start">לפני שמתחילים</h2>
+  <p><a class="dl" href="claude-code-practice-kit.zip" download>הורדת ערכת התרגול</a></p>
+  <ol>
+    <li><b>חלצו את הקובץ שהורד.</b> בחלונות: קליק ימני על הקובץ, ואז "חלץ הכל". במק: לחיצה כפולה. כדאי לחלץ לשולחן העבודה.</li>
+    <li><b>פתחו את אפליקציית קלוד</b>, ועברו ללשונית
+      <span class="en">Code</span>
+      שבראש סרגל הצד.</li>
+    <li><b>פתחו שיחה חדשה</b> בכפתור
+      <span class="en">New</span>
+      , ובחרו את התיקייה "ערכת תרגול - קלוד קוד".</li>
+    <li><b>מודל:</b>
+      <span class="en">Opus 5.5</span>
+      , במאמץ
+      <span class="en">Medium</span>
+      .</li>
+    <li><b>מצב הרשאה:</b> בתרגילים שמשנים קבצים, התחילו במצב
+      <span class="en">Plan</span>
+      . קלוד יציג תוכנית, ורק אחרי שתאשרו הוא יבצע.</li>
+  </ol>
+  <p class="tip"><b>בערכה הכל בדוי:</b> עסק, שמות, מחירים והזמנות. אפשר לנסות בלי חשש.</p>
+</section>
+
+<section id="warmup" aria-labelledby="h-warmup">
+  <h2 id="h-warmup">חימום: מה יש בערכה?</h2>
+  <p class="meta">התיקייה: כל הערכה. התרגיל לא משנה שום קובץ.</p>
+  <div class="copy">
+    <label for="t-w">אפשר לערוך כאן לפני ההעתקה</label>
+<textarea id="t-w" rows="3">עבור על התיקייה הזו ועל כל תיקיות המשנה שלה, הכן לי טבלה ובה שם התיקייה, אילו קבצים יש בה, ובמשפט אחד, לאיזה תרגיל היא מתאימה. אל תשנה שום קובץ.</textarea>
+    <div class="btns"><button type="button" class="cbtn" data-copy="t-w">העתק</button><button type="button" class="rbtn" data-reset="t-w">החזרת הנוסח המקורי</button></div>
+  </div>
+  <p class="ok">הצלחתם/ן אם: מופיעה טבלה עם שורה לכל תיקייה.</p>
+  <p class="bonus"><b>בונוס:</b> "איזה תרגיל הכי מתאים למי שמנהל/ת עסק קטן, ולמה?"</p>
+</section>
+
+<section id="exercises" aria-labelledby="h-ex">
+  <h2 id="h-ex">התרגילים: בחרו אחד</h2>
+
+  <div class="ex">
+    <h3>1. לסדר תיקייה מבולגנת</h3>
+    <p>15 קבצים עם שמות חסרי משמעות. קודם קלוד מציע סדר, ורק אחרי האישור שלכם/ן הוא מבצע. התחילו במצב
+      <span class="en">Plan</span>
+      .</p>
+    <p class="meta">התיקייה: "תיקייה מבולגנת".</p>
+    <div class="copy">
+      <label for="t-1">אפשר לערוך כאן לפני ההעתקה</label>
+<textarea id="t-1" rows="4">בתיקייה הזו יש קבצים עם שמות לא ברורים. קרא את כולם, והצע מבנה של תיקיות לפי נושא ושם חדש וברור לכל קובץ. הצג קודם את ההצעה כטבלה (שם ישן, שם חדש, תיקייה), ואל תשנה כלום עד שאאשר. אחרי הביצוע, שמור קובץ בשם "מה עשיתי" עם כל השינויים.</textarea>
+      <div class="btns"><button type="button" class="cbtn" data-copy="t-1">העתק</button><button type="button" class="rbtn" data-reset="t-1">החזרת הנוסח המקורי</button></div>
+    </div>
+    <p class="ok">הצלחתם/ן אם: יש תיקיות לפי נושא, ובהן הקבצים עם שמות ברורים, וקובץ "מה עשיתי".</p>
+    <p class="bonus"><b>בונוס, וגם הדרך לבטל:</b> "החזר את כל הקבצים לשם ולמקום המקוריים, לפי הקובץ 'מה עשיתי'."</p>
+    <p class="warn"><b>שימו לב:</b> כאן החזרה אחורה הרגילה לא תעבוד, כי העברת קבצים בין תיקיות היא הרצת פקודה. לכן ביקשנו את הקובץ "מה עשיתי".</p>
+  </div>
+
+  <div class="ex">
+    <h3>2. בוחן מסיכום הרצאה</h3>
+    <p>קלוד בונה בוחן אינטראקטיבי שנפתח בדפדפן.</p>
+    <p class="meta">התיקייה: "סיכום הרצאה".</p>
+    <div class="copy">
+      <label for="t-2">אפשר לערוך כאן לפני ההעתקה</label>
+<textarea id="t-2" rows="3">קרא את סיכום ההרצאה, ובנה ממנו בוחן אינטראקטיבי: 8 שאלות אמריקאיות, משוב קצר על כל תשובה, וציון בסוף. דף אינטרנט אחד, בעברית ומימין לשמאל, שנפתח בדפדפן.</textarea>
+      <div class="btns"><button type="button" class="cbtn" data-copy="t-2">העתק</button><button type="button" class="rbtn" data-reset="t-2">החזרת הנוסח המקורי</button></div>
+    </div>
+    <p class="ok">הצלחתם/ן אם: הבוחן נפתח בדפדפן, ואפשר לענות ולקבל משוב.</p>
+    <p class="bonus"><b>בונוס:</b> "הוסף כפתור 'ניסיון נוסף' שמערבב את סדר השאלות." ואחר כך חזרו אחורה וראו שהשינוי בוטל.</p>
+  </div>
+
+  <div class="ex">
+    <h3>3. מה השתנה בין שתי גרסאות</h3>
+    <p>שתי גרסאות של תנאי הסדנאות של עסק: של השנה, ושל השנה הבאה. קלוד מוצא את ההבדלים, גם את הקטנים.</p>
+    <p class="meta">התיקייה: "שתי גרסאות".</p>
+    <div class="copy">
+      <label for="t-3">אפשר לערוך כאן לפני ההעתקה</label>
+<textarea id="t-3" rows="3">השווה בין שתי הגרסאות של תנאי הסדנאות, והכן טבלה: מה השתנה, איך זה היה ואיך זה עכשיו. בסוף, ציין את שלושת השינויים שהכי חשוב שהלקוחות יידעו עליהם.</textarea>
+      <div class="btns"><button type="button" class="cbtn" data-copy="t-3">העתק</button><button type="button" class="rbtn" data-reset="t-3">החזרת הנוסח המקורי</button></div>
+    </div>
+    <p class="ok">הצלחתם/ן אם: בטבלה יש לפחות חמישה שינויים.</p>
+    <p class="bonus"><b>בונוס:</b> "נסח הודעה קצרה ללקוחות על השינויים, בטון חם וענייני."</p>
+  </div>
+
+  <div class="ex">
+    <h3>4. משאלות של לקוחות לשאלות נפוצות</h3>
+    <p>15 שאלות שלקוחות שלחו. קלוד עונה רק מתוך המידע על העסק, ומסמן את מה שאין עליו תשובה.</p>
+    <p class="meta">התיקייה: "שאלות מלקוחות".</p>
+    <div class="copy">
+      <label for="t-4">אפשר לערוך כאן לפני ההעתקה</label>
+<textarea id="t-4" rows="4">קרא את השאלות מלקוחות ואת המידע על הסטודיו. קבץ את השאלות לפי נושאים, וכתוב דף שאלות נפוצות עם תשובה לכל קבוצה, רק לפי המידע על הסטודיו. שאלה שאין לה תשובה במידע: סמן "אין תשובה בחומר", ואל תמציא.</textarea>
+      <div class="btns"><button type="button" class="cbtn" data-copy="t-4">העתק</button><button type="button" class="rbtn" data-reset="t-4">החזרת הנוסח המקורי</button></div>
+    </div>
+    <p class="ok">הצלחתם/ן אם: יש קבוצות של שאלות, וחלק מהשאלות מסומנות "אין תשובה בחומר".</p>
+    <p class="bonus"><b>בונוס:</b> "הפוך את דף השאלות הנפוצות לדף אינטרנט עם שאלות שנפתחות בלחיצה."</p>
+  </div>
+
+  <div class="ex">
+    <h3>5. בדיקת טבלת הזמנות</h3>
+    <p>טבלה של 30 הזמנות, בלי שמות של לקוחות: רק מספרי הזמנה בדויים. ככה עובדים עם קלוד. יש בה טעויות.</p>
+    <p class="meta">התיקייה: "טבלת הזמנות".</p>
+    <div class="copy">
+      <label for="t-5">אפשר לערוך כאן לפני ההעתקה</label>
+<textarea id="t-5" rows="4">בדוק את טבלת ההזמנות: האם יש שגיאות או נתונים חשודים? פרט כל בעיה, ובאיזו שורה היא. אחר כך בנה דוח קצר: הכנסות לפי סוג סדנה, גרף של ההכנסות, ושלוש תובנות. דף אינטרנט אחד בעברית.</textarea>
+      <div class="btns"><button type="button" class="cbtn" data-copy="t-5">העתק</button><button type="button" class="rbtn" data-reset="t-5">החזרת הנוסח המקורי</button></div>
+    </div>
+    <p class="ok">הצלחתם/ן אם: הוא מצא את הטעויות, ויש גרף.</p>
+    <p class="bonus"><b>בונוס:</b> "הראה לי איך חישבת את ההכנסות מסדנת זוגות." ובדקו בעצמכם/ן חישוב אחד.</p>
+  </div>
+
+  <div class="ex">
+    <h3>6. כלי קטן לעבודה</h3>
+    <p>בלי קבצים. בחרו כלי, וקלוד יבנה אותו מוכן לשימוש.</p>
+    <p class="meta">התיקייה: "הכלים שלי".</p>
+    <div class="copy">
+      <label for="t-6">אפשר לערוך כאן לפני ההעתקה</label>
+<textarea id="t-6" rows="3">בנה לי כלי קטן, כדף אינטרנט אחד בעברית ומימין לשמאל: מחשבון הצעת מחיר, שמזינים בו שעות עבודה ומחיר לשעה, ומקבלים את הסכום לפני מע"מ ואחריו. לפני שאתה מתחיל, שאל אותי שלוש שאלות על מה שאני צריך/ה.</textarea>
+      <div class="btns"><button type="button" class="cbtn" data-copy="t-6">העתק</button><button type="button" class="rbtn" data-reset="t-6">החזרת הנוסח המקורי</button></div>
+    </div>
+    <p class="meta">רעיונות אחרים לאותו פרומפט: טיימר לפגישה עם שלבים, או מחלק לקבוצות שמדביקים בו רשימת שמות.</p>
+    <p class="ok">הצלחתם/ן אם: הכלי נפתח בדפדפן ועובד.</p>
+    <p class="bonus"><b>בונוס:</b> בקשו שינוי עיצוב אחד, ואז חזרו אחורה וראו שהשינוי בוטל.</p>
+  </div>
+
+  <div class="ex">
+    <h3>7. קובץ ההוראות שלי</h3>
+    <p>קלוד מראיין אתכם/ן וכותב קובץ הוראות. אחר כך רואים שבשיחה חדשה הוא כבר "מכיר" אתכם/ן.</p>
+    <p class="meta">התיקייה: "קובץ ההוראות שלי", או תיקיית עבודה אמיתית שלכם/ן.</p>
+    <div class="copy">
+      <label for="t-7">אפשר לערוך כאן לפני ההעתקה</label>
+<textarea id="t-7" rows="4">ראיין אותי בחמש שאלות, אחת בכל פעם: מה התפקיד שלי, על מה אני עובד/ת, באיזה סגנון אני אוהב/ת לקבל תשובות, מה חשוב לי, ומה אסור לך לעשות. אחרי התשובות, כתוב לתיקייה הזו את קובץ ההוראות של קלוד קוד.</textarea>
+      <div class="btns"><button type="button" class="cbtn" data-copy="t-7">העתק</button><button type="button" class="rbtn" data-reset="t-7">החזרת הנוסח המקורי</button></div>
+    </div>
+    <p>ואז פתחו שיחה חדשה באותה תיקייה, ושאלו:</p>
+    <div class="copy">
+      <label for="t-7b">אפשר לערוך כאן לפני ההעתקה</label>
+<textarea id="t-7b" rows="1">מה אתה יודע עליי?</textarea>
+      <div class="btns"><button type="button" class="cbtn" data-copy="t-7b">העתק</button></div>
+    </div>
+    <p class="ok">הצלחתם/ן אם: בשיחה החדשה הוא עונה לפי הקובץ.</p>
+    <p class="bonus"><b>בונוס:</b> פתחו את הקובץ בעצמכם/ן וקראו אותו. זה טקסט רגיל.</p>
+  </div>
+
+  <div class="ex">
+    <h3>8. משימה משלכם/ן</h3>
+    <p>משימה אמיתית שחוזרת אצלכם/ן. בחרו תיקייה עם הקבצים שלכם/ן, <b>בלי מידע מזהה על לקוחות</b>, והתחילו במצב
+      <span class="en">Plan</span>
+      .</p>
+    <div class="copy">
+      <label for="t-8">השלימו כאן את החלקים החסרים, ואז העתיקו</label>
+<textarea id="t-8" rows="6">אני רוצה ש[מה רוצים שיהיה בסוף].
+הקבצים שרלוונטיים: [על אילו קבצים לעבוד].
+אל תשנה: [מה אסור לגעת בו].
+תדע שזה מוכן כש[איך נראה סיום טוב].
+לפני שאתה מתחיל, שאל אותי שאלות.</textarea>
+      <div class="btns"><button type="button" class="cbtn" data-copy="t-8">העתק</button><button type="button" class="rbtn" data-reset="t-8">החזרת הנוסח המקורי</button></div>
+    </div>
+    <p class="ok">הצלחתם/ן אם: קיבלתם/ן תוכנית שאתם/ן מסכימים/ות איתה, ואז ביצוע.</p>
+  </div>
+</section>
+
+<section id="parallel" aria-labelledby="h-parallel">
+  <h2 id="h-parallel">עוד התנסות: כמה משימות במקביל</h2>
+  <p>בזמן שקלוד עובד על משימה אחת, אפשר לפתוח שיחה נוספת למשימה אחרת.</p>
+  <div class="ex" id="s2-parallel">
+    <h3>שתי שיחות במקביל</h3>
+    <p>בשיחה אחת, משימה ארוכה:</p>
+    <div class="copy">
+      <label for="t-s2-3">אפשר לערוך כאן לפני ההעתקה</label>
+<textarea id="t-s2-3" rows="2">כתוב 20 רעיונות לפוסטים לעסק שלי בתחום [התחום], עם משפט פתיחה לכל רעיון, בקובץ וורד בתיקייה.</textarea>
+      <div class="btns"><button type="button" class="cbtn" data-copy="t-s2-3">העתק</button><button type="button" class="rbtn" data-reset="t-s2-3">החזרת הנוסח המקורי</button></div>
+    </div>
+    <p>ובזמן שהיא עובדת, פתחו שיחה שנייה, ושאלו בה שאלה קצרה על משהו אחר. כדי לראות שתי שיחות יחד: קליק ימני על כותרת השיחה, ופתיחה בחלון נפרד.</p>
+    <p class="ok">הצלחתם/ן אם: קיבלתם/ן התראה שהמשימה הארוכה הסתיימה, ובתיקייה יש קובץ וורד.</p>
+    <p class="warn"><b>כלל:</b> לא נותנים לשתי שיחות לערוך את אותו קובץ.</p>
+  </div>
+
+</section>
+
+<section id="trouble" aria-labelledby="h-trouble">
+  <h2 id="h-trouble">כשמשהו לא עובד</h2>
+  <table>
+    <thead><tr><th scope="col">מה קורה</th><th scope="col">מה עושים</th></tr></thead>
+    <tbody>
+      <tr><td>הוא לא רואה את הקובץ</td><td>בדקו שבחרתם/ן את התיקייה הנכונה.</td></tr>
+      <tr><td>קופצת שאלת אישור</td><td>קראו מה הוא מבקש לעשות, ואשרו או סרבו.</td></tr>
+      <tr><td>הגעתם/ן למגבלת השימוש</td><td>חכו שהחלון יתחדש. בכרטיס שמופיע אפשר לסמן המשך אוטומטי כשהמגבלה מתחדשת.</td></tr>
+      <tr><td>הוא הלך לכיוון לא נכון</td><td>עצרו, תקנו במילים, או חזרו אחורה מהתפריט של ההודעה.</td></tr>
+      <tr><td>נמאס להקליד</td><td>לחצו על המיקרופון שבתיבת ההקלדה, ודברו. הוא מבין עברית.</td></tr>
+    </tbody>
+  </table>
+  <p>ועוד: שלחו צילום מסך לצ'אט של הזום, ואני אענה.</p>
+</section>
+
+<section id="privacy" aria-labelledby="h-privacy">
+  <h2 id="h-privacy">פרטיות: מה הכלי רואה, ומה לא מכניסים</h2>
+  <ul>
+    <li><b>רואה:</b> את התיקייה שבחרתם/ן. כדי לצאת ממנה הוא צריך אישור. אבל פקודה שאישרתם/ן יכולה לגעת בכל מה שהמשתמש שלכם/ן במחשב נוגע בו.</li>
+    <li><b>נשלח לאנתרופיק:</b> כל מה שבשיחה, כולל תוכן הקבצים שהוא קרא. מוצפן בדרך.</li>
+    <li><b>מתג האימון</b> במנוי פרטי: בהגדרות, תחת פרטיות.
+      <span class="ltr" lang="en">Settings &gt; Privacy &gt; Help improve our AI models</span>
+      <br>כבוי: המידע לא משמש לאימון, ונשמר 30 יום. דלוק: משמש לאימון, ונשמר עד 5 שנים. במנויים לצוותים ולארגונים אין אימון כברירת מחדל.</li>
+    <li class="warn"><b>אל תכניסו:</b> מידע מזהה על לקוחות ועל עובדים (שמות עם פרטי תשלום, מספרי זהות), מידע רפואי, סיסמאות ומסמכים חסויים.</li>
+  </ul>
+</section>
+
+<section id="next" aria-labelledby="h-next">
+  <h2 id="h-next">חמישה דברים לקחת הביתה, ומה הלאה</h2>
+  <div class="grid2">
+    <div>
+      <ol>
+        <li>סוכן עושה, צ'אט מסביר.</li>
+        <li>תיקייה אחת, מסודרת, לכל פרויקט.</li>
+        <li>קודם תוכנית, אחר כך ביצוע.</li>
+        <li>אפשר לעצור ולחזור אחורה, אבל לא על הכל.</li>
+        <li>אל תכניסו מידע מזהה על לקוחות.</li>
+      </ol>
+    </div>
+    <div>
+      <p><b>מפגש 2, יום חמישי 10.12:</b> סקילים, חיבור יומן, דואר וקבצים בענן, התוסף לכרום, עבודה מרחוק, ניהול חלון ההקשר ופקודות סלאש, ואיך ממשיכים לבד.</p>
+      <p><b>עד המפגש הבא:</b> נסו עוד תרגיל אחד מהדף, והביאו משימה אמיתית מהעבודה, בלי מידע רגיש.</p>
+    </div>
+  </div>
+</section>
+
+<p class="free" id="s2intro"><b>מכאן והלאה: ההנחיות של מפגש 2</b>, יום חמישי, 10.12.2026.</p>
+
+<section id="s2" aria-labelledby="h-s2">
+  <h2 id="h-s2">מפגש 2: ההתנסויות</h2>
+  <p>לפי הסדר במצגת. כל התנסות לוקחת כמה דקות. גם כאן הכל הצעות, ואפשר לערוך כל פרומפט לפני ההעתקה.</p>
+  <p class="warn"><b>שימו לב:</b> מידע אישי של אחרים לא מכניסים: שמות של לקוחות עם פרטי תשלום, מספרי זהות, מידע רפואי או אישי, ומסמכים חסויים. מידע אישי שלכם/ן: הבחירה שלכם/ן, ודעו שיש בזה סיכון אבטחה.</p>
+
+  <div class="ex" id="s2-plan">
+    <h3>1. מצב התכנון, והתוכנית כדף</h3>
+    <p>עוברים למצב <span class="ltr">Plan</span> בשורה שמתחת לתיבת ההקלדה, ומבקשים משהו קטן:</p>
+    <div class="copy">
+      <label for="t-s2-0a">אפשר לערוך כאן לפני ההעתקה</label>
+<textarea id="t-s2-0a" rows="2">תכנן לי הצעת מחיר ללקוח חדש בתחום [התחום], בקובץ וורד. בינתיים רק תוכנית.</textarea>
+      <div class="btns"><button type="button" class="cbtn" data-copy="t-s2-0a">העתק</button><button type="button" class="rbtn" data-reset="t-s2-0a">החזרת הנוסח המקורי</button></div>
+    </div>
+    <p>התוכנית מופיעה בחלונית בצד, מיושרת לשמאל. עכשיו כותבים:</p>
+    <div class="copy">
+      <label for="t-s2-0b">אפשר לערוך כאן לפני ההעתקה</label>
+<textarea id="t-s2-0b" rows="2">הצג את התוכנית כדף אינטרנט בעברית, מימין לשמאל, ופתח אותו בדפדפן. אחר כך עצור, וחכה שאכתוב לך להתחיל.</textarea>
+      <div class="btns"><button type="button" class="cbtn" data-copy="t-s2-0b">העתק</button><button type="button" class="rbtn" data-reset="t-s2-0b">החזרת הנוסח המקורי</button></div>
+    </div>
+    <p>קלוד יבקש לצאת ממצב התכנון, כי במצב הזה הוא לא יוצר קבצים. מאשרים.</p>
+    <p class="ok">הצלחתם/ן אם: התוכנית נפתחה כדף בדפדפן, מימין לשמאל, וקלוד מחכה.</p>
+  </div>
+
+  <div class="ex" id="s2-skill">
+    <h3>2. בונים סקיל</h3>
+    <p>כדי לא לבקש את הדף בכל פעם, הופכים את הבקשה לסקיל:</p>
+    <div class="copy">
+      <label for="t-s2-8b">אפשר לערוך כאן לפני ההעתקה</label>
+<textarea id="t-s2-8b" rows="3">צור לי סקיל בשם plan-html שעובד כך: כשאתה מסיים את התכנון במצב Plan, הצג לי את התוכנית כקובץ HTML מיושר בהתאם לשפה (בעברית מימין לשמאל, באנגלית משמאל לימין), פתח אותו בדפדפן שלי, ועצור עד שאאשר את התוכנית.</textarea>
+      <div class="btns"><button type="button" class="cbtn" data-copy="t-s2-8b">העתק</button><button type="button" class="rbtn" data-reset="t-s2-8b">החזרת הנוסח המקורי</button></div>
+    </div>
+    <p>ואז פותחים שיחה חדשה באותה תיקייה, עוברים למצב <span class="ltr">Plan</span>, ומבקשים משהו קטן לתכנן, עם לוכסן ושם הסקיל בתחילת הבקשה. כשקלוד מבקש לצאת ממצב התכנון כדי ליצור את הדף, מאשרים.</p>
+    <p>חלופה, תשובה ללקוח:</p>
+    <div class="copy">
+      <label for="t-s2-8a">אפשר לערוך כאן לפני ההעתקה</label>
+<textarea id="t-s2-8a" rows="3">צור לי סקיל בשם client-reply שעובד כך: כשאני מדביק פנייה של לקוח, כתוב תשובה במבנה קבוע: תודה על הפנייה, תשובה עניינית, והצעד הבא. בטון חם ומקצועי, עד 80 מילים.</textarea>
+      <div class="btns"><button type="button" class="cbtn" data-copy="t-s2-8a">העתק</button><button type="button" class="rbtn" data-reset="t-s2-8a">החזרת הנוסח המקורי</button></div>
+    </div>
+    <p class="ok">הצלחתם/ן אם: בסוף התכנון התוכנית נפתחת כדף, מיושרת נכון, וקלוד מחכה לאישור.</p>
+  </div>
+
+  <div class="ex" id="s2-connectors">
+    <h3>3. מחברים</h3>
+    <p>מחברים דרך הפלוס שליד תיבת ההקלדה, ואז:</p>
+    <p><span class="ltr">Add connectors</span></p>
+    <p>חברו את היומן או את הדרייב, ושאלו:</p>
+    <div class="copy">
+      <label for="t-s2-4a">אפשר לערוך כאן לפני ההעתקה</label>
+<textarea id="t-s2-4a" rows="1">מה יש לי ביומן בשבוע הבא, ואיפה יש לי שעתיים פנויות ברצף?</textarea>
+      <div class="btns"><button type="button" class="cbtn" data-copy="t-s2-4a">העתק</button><button type="button" class="rbtn" data-reset="t-s2-4a">החזרת הנוסח המקורי</button></div>
+    </div>
+    <p>או:</p>
+    <div class="copy">
+      <label for="t-s2-4b">אפשר לערוך כאן לפני ההעתקה</label>
+<textarea id="t-s2-4b" rows="1">מצא בדרייב את המסמך האחרון שערכתי, וסכם אותו בשלוש שורות.</textarea>
+      <div class="btns"><button type="button" class="cbtn" data-copy="t-s2-4b">העתק</button><button type="button" class="rbtn" data-reset="t-s2-4b">החזרת הנוסח המקורי</button></div>
+    </div>
+    <p class="ok">הצלחתם/ן אם: התשובה מבוססת על היומן או הדרייב שלכם/ן, ולא על ניחוש.</p>
+    <p class="tip"><b>כלל:</b> מחבר למייל פירושו שקלוד קורא את המייל שלכם/ן. מבקשים טיוטה, לא שליחה.</p>
+  </div>
+
+  <div class="ex" id="s2-chrome">
+    <h3>4. התוסף לכרום</h3>
+    <p>קודם מתקינים את התוסף של קלוד מחנות התוספים של כרום, ומתחברים באותו חשבון.</p>
+    <div class="copy">
+      <label for="t-s2-6a">אפשר לערוך כאן לפני ההעתקה</label>
+<textarea id="t-s2-6a" rows="2">פתח בכרום את ויקיפדיה העברית, וחפש ערך שקשור לתחום שלי: [התחום]. קרא אותו, וסכם לי אותו בחמש נקודות.</textarea>
+      <div class="btns"><button type="button" class="cbtn" data-copy="t-s2-6a">העתק</button><button type="button" class="rbtn" data-reset="t-s2-6a">החזרת הנוסח המקורי</button></div>
+    </div>
+    <p>למי שרוצה לראות אותו מקליד ולוחץ:</p>
+    <div class="copy">
+      <label for="t-s2-6b">אפשר לערוך כאן לפני ההעתקה</label>
+<textarea id="t-s2-6b" rows="2">פתח את גוגל פורמס, ובנה טופס משוב של חמש שאלות על השירות שלי. אל תשלח ואל תשתף אותו.</textarea>
+      <div class="btns"><button type="button" class="cbtn" data-copy="t-s2-6b">העתק</button><button type="button" class="rbtn" data-reset="t-s2-6b">החזרת הנוסח המקורי</button></div>
+    </div>
+    <p class="ok">הצלחתם/ן אם: ראיתם/ן את קלוד גולש וקורא, והסיכום מבוסס על הערך.</p>
+    <p class="warn"><b>הוא פועל בשמכם/ן.</b> מאשרים כל שליחה, ולא נותנים לו לגלוש במערכות עם מידע על לקוחות.</p>
+  </div>
+
+  <div class="ex" id="s2-phone">
+    <h3>5. ממשיכים מהטלפון</h3>
+    <p>מפעילים את המתג של השליטה מרחוק בתוך השיחה. בטלפון: מתקינים את אפליקציית קלוד, מתחברים באותו חשבון, ומוצאים את השיחה. משם שולחים:</p>
+    <div class="copy">
+      <label for="t-s2-7">אפשר לערוך כאן לפני ההעתקה</label>
+<textarea id="t-s2-7" rows="1">כמה קבצים יש בתיקייה הזו, ואיזה מהם הכי גדול?</textarea>
+      <div class="btns"><button type="button" class="cbtn" data-copy="t-s2-7">העתק</button><button type="button" class="rbtn" data-reset="t-s2-7">החזרת הנוסח המקורי</button></div>
+    </div>
+    <p class="ok">הצלחתם/ן אם: התשובה מופיעה גם בטלפון וגם במחשב.</p>
+    <p class="tip"><b>לדעת:</b> העבודה רצה על המחשב. האפליקציה צריכה להישאר פתוחה, והמחשב דלוק ומחובר לרשת.</p>
+  </div>
+
+  <div class="ex" id="s2-slash">
+    <h3>6. פקודות סלאש</h3>
+    <p>מקלידים לוכסן בתיבה, ונפתחת רשימת הפקודות. בשיחה שכבר עבדתם/ן בה, הקלידו את הפקודה הזו, וראו מה תופס מקום בחלון ההקשר:</p>
+    <p><span class="ltr">/context</span></p>
+    <p>ואז, בזמן שקלוד עובד על משימה, שאלו שאלה צדדית:</p>
+    <div class="copy">
+      <label for="t-s2-1">אפשר לערוך כאן לפני ההעתקה</label>
+<textarea id="t-s2-1" rows="1">/btw מה ההבדל בין דחיסה לבין שיחה חדשה?</textarea>
+      <div class="btns"><button type="button" class="cbtn" data-copy="t-s2-1">העתק</button><button type="button" class="rbtn" data-reset="t-s2-1">החזרת הנוסח המקורי</button></div>
+    </div>
+    <p class="ok">הצלחתם/ן אם: התשובה לשאלה הצדדית נפתחת בצד, והמשימה ממשיכה לרוץ.</p>
+  </div>
+
+  <div class="ex" id="s2-office">
+    <h3>7. קבצי אופיס</h3>
+    <div class="copy">
+      <label for="t-s2-5a">אפשר לערוך כאן לפני ההעתקה</label>
+<textarea id="t-s2-5a" rows="3">צור בתיקייה קובץ אקסל עם הכנסות מומצאות מ-20 לקוחות בשלושה חודשים. הוסף עמודת ממוצע, צבע באדום כל סכום מתחת ל-500, והוסף גרף של הממוצעים. ואז פתח את הקובץ.</textarea>
+      <div class="btns"><button type="button" class="cbtn" data-copy="t-s2-5a">העתק</button><button type="button" class="rbtn" data-reset="t-s2-5a">החזרת הנוסח המקורי</button></div>
+    </div>
+    <p>מי שיש לו/ה את התוסף של קלוד באקסל: פותחים את אותו קובץ באקסל, ושואלים בחלונית של קלוד:</p>
+    <div class="copy">
+      <label for="t-s2-5b">אפשר לערוך כאן לפני ההעתקה</label>
+<textarea id="t-s2-5b" rows="1">איזה לקוח ירד הכי הרבה בין החודש הראשון לשלישי?</textarea>
+      <div class="btns"><button type="button" class="cbtn" data-copy="t-s2-5b">העתק</button><button type="button" class="rbtn" data-reset="t-s2-5b">החזרת הנוסח המקורי</button></div>
+    </div>
+    <p>חלופה בוורד:</p>
+    <div class="copy">
+      <label for="t-s2-5c">אפשר לערוך כאן לפני ההעתקה</label>
+<textarea id="t-s2-5c" rows="2">צור קובץ וורד של עמוד אחד: מכתב פתיחה ללקוח חדש, עם טבלה של שלבי העבודה והמועדים.</textarea>
+      <div class="btns"><button type="button" class="cbtn" data-copy="t-s2-5c">העתק</button><button type="button" class="rbtn" data-reset="t-s2-5c">החזרת הנוסח המקורי</button></div>
+    </div>
+    <p class="ok">הצלחתם/ן אם: הקובץ נפתח, ויש בו ממוצע, צבע וגרף.</p>
+    <p class="tip"><b>לדעת:</b> התוספים בתוך וורד ואקסל עובדים רק עם מנוי של מיקרוסופט 365. יצירה ועריכה של קבצים מהתיקייה עובדות אצל כולם.</p>
+  </div>
+</section>
+
+<section id="s2tips" aria-labelledby="h-s2tips">
+  <h2 id="h-s2tips">פרומפטים שימושיים מהמפגש</h2>
+  <h3>התוכנית כדף נוח לקריאה</h3>
+  <p>במצב התכנון קלוד לא יוצר קבצים. לכן מבקשים שהדף יהיה הצעד הראשון אחרי שמאשרים את התוכנית:</p>
+    <div class="copy">
+      <label for="t-s2-p1">אפשר לערוך כאן לפני ההעתקה</label>
+<textarea id="t-s2-p1" rows="3">כשהתוכנית מוכנה ואאשר לך לצאת ממצב התכנון: לפני כל דבר אחר, כתוב את התוכנית כדף אינטרנט בעברית, מימין לשמאל, ופתח אותו בדפדפן. אחר כך עצור, וחכה שאכתוב לך להתחיל.</textarea>
+      <div class="btns"><button type="button" class="cbtn" data-copy="t-s2-p1">העתק</button><button type="button" class="rbtn" data-reset="t-s2-p1">החזרת הנוסח המקורי</button></div>
+    </div>
+  <h3>לפני שסוגרים שיחה</h3>
+    <div class="copy">
+      <label for="t-s2-p2">אפשר לערוך כאן לפני ההעתקה</label>
+<textarea id="t-s2-p2" rows="1">סכם בקובץ 'מה עשינו' איפה עצרנו, מה עובד, מה עוד לא, ומה הצעד הבא.</textarea>
+      <div class="btns"><button type="button" class="cbtn" data-copy="t-s2-p2">העתק</button><button type="button" class="rbtn" data-reset="t-s2-p2">החזרת הנוסח המקורי</button></div>
+    </div>
+  <h3>ובשיחה הבאה</h3>
+    <div class="copy">
+      <label for="t-s2-p3">אפשר לערוך כאן לפני ההעתקה</label>
+<textarea id="t-s2-p3" rows="1">קרא את 'מה עשינו', ותמשיך מאיפה שעצרנו.</textarea>
+      <div class="btns"><button type="button" class="cbtn" data-copy="t-s2-p3">העתק</button><button type="button" class="rbtn" data-reset="t-s2-p3">החזרת הנוסח המקורי</button></div>
+    </div>
+  <p>ומבנה של בקשה טובה: תרגיל 8 של מפגש 1, <a href="#exercises">למעלה בדף</a>.</p>
+</section>
+
+<section id="contact" aria-labelledby="h-contact">
+  <h2 id="h-contact">יצירת קשר</h2>
+  <p>תום הגלעדי &middot;
+    <a href="mailto:tomhagiladioffice@gmail.com" class="en">tomhagiladioffice@gmail.com</a>
+    &middot; <a href="https://www.tomhagiladi.com/">האתר של תום הגלעדי</a></p>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="accessibility-statement" id="accessibility">
+      <h2>הצהרת נגישות</h2>
+      <p>אתר זה עומד בדרישות תקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג-2013, ותקן ישראלי ת"י 5568 המבוסס על הנחיות
+      <span lang="en" dir="ltr">WCAG 2.0</span>
+      ברמה
+      <span lang="en" dir="ltr">AA</span>
+      .</p>
+      <p>אם נתקלתם/ן בבעיית נגישות באתר, אנא פנו אלינו ונשמח לסייע:</p>
+      <p><strong>רכז נגישות:</strong> תום הגלעדי<br>
+      <strong>אימייל:</strong>
+      <a href="mailto:tomhagiladioffice@gmail.com" lang="en" dir="ltr">tomhagiladioffice@gmail.com</a></p>
+    </div>
+  </div>
+</footer>
+
+<div id="live" aria-live="polite" data-copy="העתק" data-copied="הועתק" data-live-copied="הטקסט הועתק" data-live-reset="הנוסח המקורי הוחזר" data-scroll="טבלה נגללת"></div>
+<script>
+var live=document.getElementById('live'), L=live.dataset;
+document.querySelectorAll('table').forEach(function(table){
+  var w=document.createElement('div');
+  w.className='table-scroll-wrapper'; w.setAttribute('tabindex','0'); w.setAttribute('role','region'); w.setAttribute('aria-label',L.scroll);
+  table.parentNode.insertBefore(w,table); w.appendChild(table);
+});
+// editable prompts: grow with their text, remember the original for reset
+function grow(t){ t.style.height='auto'; t.style.height=(t.scrollHeight+4)+'px'; }
+document.querySelectorAll('.copy textarea').forEach(function(t){
+  t.dataset.original=t.value; grow(t);
+  t.addEventListener('input',function(){ grow(t); });
+});
+addEventListener('resize',function(){ document.querySelectorAll('.copy textarea').forEach(grow); });
+function copyText(text,btn){
+  function ok(){ btn.textContent=L.copied; btn.classList.add('done'); live.textContent=L.liveCopied; setTimeout(function(){btn.textContent=L.copy;btn.classList.remove('done');},1800); }
+  function fallback(){ var ta=document.createElement('textarea'); ta.value=text; ta.setAttribute('readonly',''); ta.style.position='absolute'; ta.style.right='-9999px'; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); ok();}catch(e){} document.body.removeChild(ta); }
+  if(navigator.clipboard&&window.isSecureContext){ navigator.clipboard.writeText(text).then(ok,fallback); } else { fallback(); }
+}
+document.querySelectorAll('.cbtn').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var el=document.getElementById(btn.getAttribute('data-copy'));
+    copyText(el.tagName==='TEXTAREA' ? el.value.trim() : el.innerText.trim(), btn);
+  });
+});
+document.querySelectorAll('.rbtn').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var t=document.getElementById(btn.getAttribute('data-reset'));
+    t.value=t.dataset.original; grow(t); live.textContent=L.liveReset;
+  });
+});
+</script>
+</body>
+</html>
